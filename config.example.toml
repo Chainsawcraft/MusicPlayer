@@ -1,0 +1,34 @@
+[general]
+language = "es"
+
+[appearance]
+transparent = true
+blur_enabled = true
+background_opacity = 0.82
+panel_opacity = 0.68
+
+[appearance.colors]
+background = "#111216"
+panel = "#1B1D23"
+panel_hover = "#292B34"
+text = "#E8E9ED"
+text_secondary = "#999BA5"
+accent = "#8B83E8"
+border = "#34353B"
+
+[window]
+width = 1100
+height = 720
+resizable = true
+
+[library]
+music_directory = "~/Music"
+scan_on_startup = true
+
+[artwork]
+enabled = true
+directory = "~/Pictures/MusicPlayer/Covers"
+search_by_filename = true
+search_in_song_directory = false
+extensions = ["png", "jpg", "jpeg", "webp"]
+fallback = "default"
