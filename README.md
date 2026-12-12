@@ -1,47 +1,24 @@
-# MusicPlayer
+# musicplayer
+<img width="1920" height="1080" alt="image" src="https://github.com/user-attachments/assets/bab2a5a8-91cb-4ada-88b6-271a69d01f91" />
 
-Primer esqueleto de un reproductor musical de escritorio para Linux, escrito en Rust con Iced.
+A desktop music player built in Rust (`iced`) **100% by vibecoding** for my personal setup. I made it for myself and my daily workflow, but if anyone wants it or is curious, well, here it is as-is.
 
-## Estado de esta entrega
+> **Environment note:** Built and tested **only for Hyprland** (Wayland). I don't know if it works properly, breaks, or what might fail on other compositors, desktop environments, or systems.
 
-Incluye:
+## Features
 
-- Ventana inicial con Iced 0.14.
-- Lectura y creación de `~/.config/MusicPlayer/config.toml`.
-- Colores configurables mediante valores hexadecimales.
-- Solicitud de ventana transparente y blur mediante las opciones de ventana de Iced.
-- Estructura inicial de interfaz minimalista.
-- Configuración de directorio musical y carpeta personalizada de portadas (el escáner de portadas aún no está implementado).
+* **Music Folder Selection:** Pick and manage your music folders to load your local library.
+* **Native Hyprland Transparency:** Built to work seamlessly with native transparency/opacity in Hyprland.
+* **Playback & Queue:** Play, pause, skip tracks, seek on the progress bar, and build a queue with "play next" priority (`#1`, `#2`, etc.) and context menus.
+* **Playlists:** Playlist management (including deleting playlists) and smooth browsing across large libraries with virtualized scrolling in the songs view.
+* **MPRIS Support:** Integration for system-level control and status.
+* **Discord Rich Presence (`src/discord_rpc.rs`):** Shows the current track, artist, playback/timestamp state, and cover art on your Discord profile (falling back to `cover_default` when none is found or a lookup fails).
+* **Tailored to My Workspace:** Designed to fit into my Hyprland config and personal desktop scripts/tools.
 
-Todavía no incluye reproducción de audio, exploración de biblioteca, caché de portadas, recarga en caliente ni integración MPRIS.
+## Build & Run
 
-## Requisitos
-
-- Rust y Cargo (edición 2024).
-- Dependencias de sistema requeridas por Iced/wgpu y el backend gráfico disponible en tu instalación Linux.
-
-## Ejecutar
+If you want to try it with your own Discord app:
 
 ```bash
-cargo check
-cargo run
-```
-
-La primera compilación descargará las dependencias de crates.io.
-
-## Configuración
-
-Al iniciar, MusicPlayer crea `~/.config/MusicPlayer/config.toml` si no existe.
-
-Los colores se configuran en `[appearance.colors]`. Los valores aceptados son `#RRGGBB` y `#RRGGBBAA`.
-
-- `background_opacity`: alfa del fondo de la aplicación.
-- `panel_opacity`: alfa de los paneles dibujados por la interfaz.
-- `transparent`: solicita una ventana transparente al backend de ventana.
-- `blur_enabled`: solicita blur de ventana cuando la transparencia está habilitada.
-
-El blur real depende del soporte del backend Wayland y del compositor. En Hyprland puede ser necesario activar el blur global y crear una regla para la clase real de la ventana. No se presupone aquí un `class` sin comprobarlo: consulta `hyprctl clients` con la aplicación abierta.
-
-## Importante sobre validación
-
-Este entorno de generación no tiene `rustc` ni `cargo`, así que no se pudo ejecutar `cargo check` aquí. La versión de Iced y las opciones `window::Settings::{transparent, blur}` se contrastaron con la documentación de Iced 0.14. Ejecuta `cargo check` en tu Arch Linux antes de continuar y comparte cualquier error completo para corregirlo.
+MUSICPLAYER_DISCORD_CLIENT_ID="YOUR_CLIENT_ID" cargo build --release
+./target/release/musicplayer
